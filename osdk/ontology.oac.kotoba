@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dhs
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dhscompliancenavigation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dhs")
+  (:iri-base "https://itonami.cloud/ns/dhs-compliance-navigation#")
+
+  (class :dhs-compliance-navigation/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/obligationCode :dhs-compliance-navigation/obligationTitle :dhs-compliance-navigation/regulatoryBody :dhs-compliance-navigation/effectiveDate :dhs-compliance-navigation/isMandatory])
+    (:invariant "An operator cannot advance to a subsequent regulatory phase without all mandatory obligations in the current phase being acknowledged and as")
+    (:meaning "Enforces market-entry compliance rules for operators engaging with DHS-specific procurement and regulatory requirements."))
+
+  (class :dhs-compliance-navigation/EligibilityAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/assessmentDate :dhs-compliance-navigation/assessmentResult :dhs-compliance-navigation/riskScore :dhs-compliance-navigation/notes :dhs-compliance-navigation/isFinalized])
+    (:invariant "An eligibility assessment result of 'ineligible' blocks any phase advancement for the associated supply chain entity until remediation is co")
+    (:meaning "Evaluates whether a supply chain entity meets CISA/SCRM cybersecurity and procurement eligibility criteria."))
+
+  (class :dhs-compliance-navigation/RegulatoryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/phaseCode :dhs-compliance-navigation/phaseName :dhs-compliance-navigation/sequenceOrder :dhs-compliance-navigation/estimatedDurationDays :dhs-compliance-navigation/isActive])
+    (:invariant "Once an audit ledger entry is sealed (isImmutable = true), no further mutations to that entry are permitted by any action.")
+    (:meaning "Ensures that all compliance-relevant events are recorded immutably for public-spend transparency and cross-border friction reduction."))
+
+  (class :dhs-compliance-navigation/SupplyChainEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/legalName :dhs-compliance-navigation/cageCode :dhs-compliance-navigation/samUniqueId :dhs-compliance-navigation/naicsCode :dhs-compliance-navigation/registrationDate])
+    (:invariant "A phase transition is only valid if the current active phase's sequenceOrder is exactly one less than the target phase's sequenceOrder.")
+    (:meaning "Validates that regulatory phase transitions follow the defined sequence order and that prerequisites are met."))
+
+  (class :dhs-compliance-navigation/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/eventTimestamp :dhs-compliance-navigation/eventType :dhs-compliance-navigation/actorId :dhs-compliance-navigation/payloadHash :dhs-compliance-navigation/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of a compliance-relevant event for traceability and transparency."))
+
+  (class :dhs-compliance-navigation/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:dhs-compliance-navigation/DomainGovernedArtifact])
+    (:primary-key :dhs-compliance-navigation/entityId)
+    (:required [:dhs-compliance-navigation/entityId :dhs-compliance-navigation/operatorName :dhs-compliance-navigation/iso3166Code :dhs-compliance-navigation/dhsSubAgency :dhs-compliance-navigation/onboardingDate :dhs-compliance-navigation/isActiveOperator])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The independent operator or vendor navigating DHS compliance requirements under this blueprint."))
+
+  (relation :dhs-compliance-navigation/operatorHasObligation
+    (:from :dhs-compliance-navigation/OperatorProfile)
+    (:to :dhs-compliance-navigation/ComplianceObligation)
+    (:foreign-key :dhs-compliance-navigation/entityId))
+
+  (relation :dhs-compliance-navigation/obligationRequiresAssessment
+    (:from :dhs-compliance-navigation/ComplianceObligation)
+    (:to :dhs-compliance-navigation/EligibilityAssessment)
+    (:foreign-key :dhs-compliance-navigation/entityId))
+
+  (relation :dhs-compliance-navigation/assessmentCoversEntity
+    (:from :dhs-compliance-navigation/EligibilityAssessment)
+    (:to :dhs-compliance-navigation/SupplyChainEntity)
+    (:foreign-key :dhs-compliance-navigation/entityId))
+
+  (relation :dhs-compliance-navigation/phaseTracksObligation
+    (:from :dhs-compliance-navigation/RegulatoryPhase)
+    (:to :dhs-compliance-navigation/ComplianceObligation)
+    (:foreign-key :dhs-compliance-navigation/entityId))
+
+  (relation :dhs-compliance-navigation/entityHasLedgerEntries
+    (:from :dhs-compliance-navigation/SupplyChainEntity)
+    (:to :dhs-compliance-navigation/AuditLedgerEntry)
+    (:foreign-key :dhs-compliance-navigation/entityId))
+
+  (action :dhs-compliance-navigation/register-operator-profile
+    (:target :dhs-compliance-navigation/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new operator profile for an entity entering the DHS compliance navigation system."))
+
+  (action :dhs-compliance-navigation/submit-eligibility-assessment
+    (:target :dhs-compliance-navigation/EligibilityAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new eligibility assessment against a supply chain entity for CISA/SCRM qualification."))
+
+  (action :dhs-compliance-navigation/advance-regulatory-phase
+    (:target :dhs-compliance-navigation/RegulatoryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an operator's compliance status to the next regulatory phase in the lifecycle."))
+
+  (action :dhs-compliance-navigation/acknowledge-compliance-obligation
+    (:target :dhs-compliance-navigation/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compliance obligation as acknowledged by the operator, triggering downstream assessment requirements."))
+
+  (action :dhs-compliance-navigation/seal-audit-ledger-entry
+    (:target :dhs-compliance-navigation/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Immutably seal an audit ledger entry to ensure traceability and prevent post-hoc modification."))
+
+)
