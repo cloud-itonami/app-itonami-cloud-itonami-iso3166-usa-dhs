@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EligibilityAssessment } from './EligibilityAssessment.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Iso3166UsaDhsSchemeEntry } from './Iso3166UsaDhsSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyChainEntity {
+export namespace Iso3166UsaDhsReceipt {
   export type PropertyKeys =
-    | 'cageCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'legalName'
-    | 'naicsCode'
-    | 'registrationDate'
-    | 'samUniqueId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<EligibilityAssessment>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaDhsSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CageCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cageCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace SupplyChainEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace SupplyChainEntity {
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NaicsCode'
+     *   display name: 'ReceiptId'
      */
-    readonly naicsCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SamUniqueId'
+     *   display name: 'RootCid'
      */
-    readonly samUniqueId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace SupplyChainEntity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyChainEntity, SupplyChainEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDhsReceipt, Iso3166UsaDhsReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainEntity.Props = keyof SupplyChainEntity.Props,
-  > = $Osdk.Instance<SupplyChainEntity, OPTIONS, K>;
+    K extends keyof Iso3166UsaDhsReceipt.Props = keyof Iso3166UsaDhsReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaDhsReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainEntity.Props = keyof SupplyChainEntity.Props,
+    K extends keyof Iso3166UsaDhsReceipt.Props = keyof Iso3166UsaDhsReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyChainEntity extends $ObjectTypeDefinition {
+export interface Iso3166UsaDhsReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyChainEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166UsaDhsReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyChainEntity.ObjectSet;
-    props: SupplyChainEntity.Props;
-    linksType: SupplyChainEntity.Links;
-    strictProps: SupplyChainEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplyChainEntity';
-    description: 'An organization or product in the DHS supply chain subject to cybersecurity and procurement eligibility requirements.';
-    displayName: 'Supply Chain Entity';
+    objectSet: Iso3166UsaDhsReceipt.ObjectSet;
+    props: Iso3166UsaDhsReceipt.Props;
+    linksType: Iso3166UsaDhsReceipt.Links;
+    strictProps: Iso3166UsaDhsReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaDhsReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-DHS.';
+    displayName: 'ISO3166-USA-DHS Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface SupplyChainEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<EligibilityAssessment, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaDhsSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CageCode'
+       *   display name: 'CanonicalTargetId'
        */
-      cageCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface SupplyChainEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface SupplyChainEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'OntologyVerificationState'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NaicsCode'
+       *   display name: 'ReceiptId'
        */
-      naicsCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SamUniqueId'
+       *   display name: 'RootCid'
        */
-      samUniqueId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface SupplyChainEntity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyChainEntity';
+    rid: 'ri.Iso3166UsaDhsReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyChainEntity = {
+export const Iso3166UsaDhsReceipt = {
   type: 'object',
-  apiName: 'SupplyChainEntity',
+  apiName: 'Iso3166UsaDhsReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyChainEntity',
+    rid: 'ri.Iso3166UsaDhsReceipt',
   },
-} satisfies SupplyChainEntity & { internalDoNotUseMetadata: { rid: string } } as SupplyChainEntity;
+} satisfies Iso3166UsaDhsReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDhsReceipt;
